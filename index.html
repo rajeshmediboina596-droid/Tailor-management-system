@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Order custom-stitched clothes from the comfort of your home. Browse dress styles, choose your design, and place your tailor order online." />
+  <title>✂️ Custom Tailor — Order From Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════ SITE HEADER (persistent) ═══════ -->
+<header class="site-header" id="siteHeader">
+  <div class="site-header-inner">
+    <a class="brand" href="#" onclick="goTo('home')">
+      <span class="brand-icon">✂️</span>
+      <span class="brand-name" id="headerBrandName">Tailor Shop</span>
+    </a>
+    <nav class="header-nav">
+      <button class="nav-link" onclick="goTo('home')">Home</button>
+      <button class="nav-link" onclick="goTo('styles')">Styles</button>
+      <button class="nav-link btn-order-nav" onclick="goTo('styles')">Order Now</button>
+    </nav>
+    <a class="admin-link" href="admin.html" title="Tailor Login">⚙️ Admin</a>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 1 — LANDING / HOME
+════════════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">✨ Custom Stitching at Your Doorstep</div>
+      <h1 class="hero-title" id="heroShopName">Your Perfect Fit,<br/><span class="gradient-text">Stitched with Love</span></h1>
+      <p class="hero-subtitle">Browse our styles, share your measurements, and get your dream outfit delivered — all from the comfort of your home.</p>
+      <div class="hero-actions">
+        <button class="btn-hero-primary" onclick="goTo('styles')">
+          <span>Explore Styles</span> <span class="btn-arrow">→</span>
+        </button>
+        <button class="btn-hero-ghost" onclick="scrollToHow()">How It Works</button>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><span class="trust-icon">⭐</span><span>5-Star Quality</span></div>
+        <div class="trust-divider"></div>
+        <div class="trust-item"><span class="trust-icon">🚀</span><span>Fast Delivery</span></div>
+        <div class="trust-divider"></div>
+        <div class="trust-item"><span class="trust-icon">📏</span><span>Perfect Fit</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-float hero-card-1">
+        <div class="hc-icon">👗</div>
+        <div class="hc-text"><strong>Blouse</strong><span>Custom designs</span></div>
+      </div>
+      <div class="hero-card-float hero-card-2">
+        <div class="hc-icon">✅</div>
+        <div class="hc-text"><strong>Order Placed!</strong><span>Confirmation sent</span></div>
+      </div>
+      <div class="hero-card-float hero-card-3">
+        <div class="hc-icon">📏</div>
+        <div class="hc-text"><strong>Your Measurements</strong><span>Saved securely</span></div>
+      </div>
+      <div class="hero-scissors-wrap">
+        <div class="hero-scissors">✂️</div>
+        <div class="hero-thread"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section">
+    <div class="section-container">
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title">Tailoring Made Simple</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-wrap" style="background:rgba(139,92,246,.15)">🏠</div>
+          <h3>Order From Home</h3>
+          <p>No need to visit the shop. Browse styles and place your order online in minutes.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap" style="background:rgba(236,72,153,.15)">📐</div>
+          <h3>Custom Measurements</h3>
+          <p>Share your exact measurements and get a perfectly fitted garment every time.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap" style="background:rgba(16,185,129,.15)">⚡</div>
+          <h3>Quick Turnaround</h3>
+          <p>Pick your delivery date and our skilled tailors will have your outfit ready on time.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap" style="background:rgba(245,158,11,.15)">💎</div>
+          <h3>Premium Quality</h3>
+          <p>Expert stitching with attention to every detail — because you deserve the best.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section" id="howItWorks">
+    <div class="section-container">
+      <div class="section-label">Simple Process</div>
+      <h2 class="section-title">How It Works</h2>
+      <div class="steps-row">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">👗</div>
+          <h3>Choose a Style</h3>
+          <p>Browse our collection of dress styles and pick the one you love.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">📋</div>
+          <h3>Fill Your Details</h3>
+          <p>Enter your name, phone number, measurements and delivery date.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">🎉</div>
+          <h3>Get It Delivered</h3>
+          <p>Our tailor stitches your outfit and delivers it right to you!</p>
+        </div>
+      </div>
+      <div class="how-cta">
+        <button class="btn-primary" onclick="goTo('styles')">Start Ordering →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES PREVIEW -->
+  <section class="cats-preview-section">
+    <div class="section-container">
+      <div class="section-label">Our Specialties</div>
+      <h2 class="section-title">Dress Categories</h2>
+      <div class="cat-preview-grid">
+        <div class="cat-preview-card" onclick="goToStylesAndSelect('Blouse')">
+          <img src="images/blouse.png" alt="Blouse styles" loading="lazy"/>
+          <div class="cat-preview-info"><span class="cat-preview-name">Blouse</span><span class="cat-preview-arrow">→</span></div>
+        </div>
+        <div class="cat-preview-card" onclick="goToStylesAndSelect('Shirt')">
+          <img src="images/shirt.png" alt="Shirt styles" loading="lazy"/>
+          <div class="cat-preview-info"><span class="cat-preview-name">Shirt</span><span class="cat-preview-arrow">→</span></div>
+        </div>
+        <div class="cat-preview-card" onclick="goToStylesAndSelect('Chudi')">
+          <img src="images/chudi.png" alt="Chudi styles" loading="lazy"/>
+          <div class="cat-preview-info"><span class="cat-preview-name">Chudi</span><span class="cat-preview-arrow">→</span></div>
+        </div>
+        <div class="cat-preview-card" onclick="goToStylesAndSelect('Saree')">
+          <img src="images/saree.png" alt="Saree styles" loading="lazy"/>
+          <div class="cat-preview-info"><span class="cat-preview-name">Saree Blouse</span><span class="cat-preview-arrow">→</span></div>
+        </div>
+      </div>
+      <button class="btn-outline-center" onclick="goTo('styles')">View All Styles →</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-icon">✂️</span>
+        <span class="brand-name" id="footerBrandName">Tailor Shop</span>
+      </div>
+      <p class="footer-tagline" id="footerTagline">Expert tailoring, delivered to your door.</p>
+      <div class="footer-links">
+        <button onclick="goTo('home')">Home</button>
+        <button onclick="goTo('styles')">Styles</button>
+        <a href="admin.html">⚙️ Admin Access</a>
+      </div>
+      <p class="footer-copy">© 2026 Custom Tailor. All orders managed with ❤️</p>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 2 — STYLE GALLERY
+════════════════════════════════════════════════════════ -->
+<div id="page-styles" class="page">
+
+  <div class="page-hero-mini">
+    <div class="page-hero-mini-inner">
+      <button class="back-btn" onclick="goTo('home')">← Back</button>
+      <div>
+        <h1 class="page-hero-title">Choose Your Style</h1>
+        <p class="page-hero-sub">Select a dress type to place your custom order</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="styles-page-body">
+    <!-- Filter pills -->
+    <div class="filter-pills" id="filterPills">
+      <button class="pill active" data-filter="all" onclick="filterStyles(this,'all')">All</button>
+      <button class="pill" data-filter="women" onclick="filterStyles(this,'women')">👩 Women</button>
+      <button class="pill" data-filter="men" onclick="filterStyles(this,'men')">👨 Men</button>
+      <button class="pill" data-filter="wedding" onclick="filterStyles(this,'wedding')">💍 Wedding</button>
+    </div>
+
+    <!-- Style cards grid -->
+    <div class="style-cards-grid" id="styleCardsGrid">
+
+      <!-- Blouse -->
+      <div class="style-card" data-category="women" data-style="Blouse" onclick="selectStyle(this)">
+        <div class="style-card-img-wrap">
+          <img src="images/blouse.png" alt="Blouse" loading="lazy" />
+          <div class="style-card-overlay">
+            <button class="btn-select-style">✂️ Select This Style</button>
+          </div>
+        </div>
+        <div class="style-card-body">
+          <div class="style-card-badge women-badge">👩 Women</div>
+          <h3 class="style-card-title">Blouse</h3>
+          <p class="style-card-desc">Traditional and designer blouses — back neck designs, sleeve styles, embroidered, and more.</p>
+          <div class="style-card-features">
+            <span class="sf">Silk</span><span class="sf">Cotton</span><span class="sf">Designer</span><span class="sf">Bridal</span>
+          </div>
+          <div class="style-card-price">Starting ₹250 onwards</div>
+        </div>
+      </div>
+
+      <!-- Chudi / Salwar -->
+      <div class="style-card" data-category="women" data-style="Chudi" onclick="selectStyle(this)">
+        <div class="style-card-img-wrap">
+          <img src="images/chudi.png" alt="Chudi / Salwar Kameez" loading="lazy" />
+          <div class="style-card-overlay">
+            <button class="btn-select-style">✂️ Select This Style</button>
+          </div>
+        </div>
+        <div class="style-card-body">
+          <div class="style-card-badge women-badge">👩 Women</div>
+          <h3 class="style-card-title">Chudi / Salwar Kameez</h3>
+          <p class="style-card-desc">Elegant churidars, Anarkali suits, palazzo sets, and straight-cut salwar kameez with dupatta.</p>
+          <div class="style-card-features">
+            <span class="sf">Anarkali</span><span class="sf">Straight Cut</span><span class="sf">Palazzo</span><span class="sf">Dupatta</span>
+          </div>
+          <div class="style-card-price">Starting ₹450 onwards</div>
+        </div>
+      </div>
+
+      <!-- Saree Blouse -->
+      <div class="style-card" data-category="women" data-style="Saree Blouse" onclick="selectStyle(this)">
+        <div class="style-card-img-wrap">
+          <img src="images/saree.png" alt="Saree Blouse" loading="lazy" />
+          <div class="style-card-overlay">
+            <button class="btn-select-style">✂️ Select This Style</button>
+          </div>
+        </div>
+        <div class="style-card-body">
+          <div class="style-card-badge women-badge">👩 Women</div>
+          <h3 class="style-card-title">Saree Blouse</h3>
+          <p class="style-card-desc">Classic and designer saree blouses — Nivi, Gujarati, Bengali draping styles with custom blouse fits.</p>
+          <div class="style-card-features">
+            <span class="sf">Silk</span><span class="sf">Kanjeevaram</span><span class="sf">Wedding</span><span class="sf">Casual</span>
+          </div>
+          <div class="style-card-price">Starting ₹300 onwards</div>
+        </div>
+      </div>
+
+      <!-- Lehenga / Bridal -->
+      <div class="style-card" data-category="women wedding" data-style="Lehenga / Bridal Wear" onclick="selectStyle(this)">
+        <div class="style-card-img-wrap">
+          <img src="images/lehenga.png" alt="Lehenga / Bridal Wear" loading="lazy" />
+          <div class="style-card-overlay">
+            <button class="btn-select-style">✂️ Select This Style</button>
+          </div>
+        </div>
+        <div class="style-card-body">
+          <div class="style-card-badge wedding-badge">💍 Wedding</div>
+          <h3 class="style-card-title">Lehenga / Bridal Wear</h3>
+          <p class="style-card-desc">Stunning bridal lehengas, embroidered cholis, Anarkali gowns, and fusion Indo-western wedding outfits.</p>
+          <div class="style-card-features">
+            <span class="sf">Bridal</span><span class="sf">Embroidery</span><span class="sf">Lehenga Choli</span><span class="sf">Gown</span>
+          </div>
+          <div class="style-card-price">Starting ₹1500 onwards</div>
+        </div>
+      </div>
+
+      <!-- Shirt -->
+      <div class="style-card" data-category="men" data-style="Shirt" onclick="selectStyle(this)">
+        <div class="style-card-img-wrap">
+          <img src="images/shirt.png" alt="Shirt" loading="lazy" />
+          <div class="style-card-overlay">
+            <button class="btn-select-style">✂️ Select This Style</button>
+          </div>
+        </div>
+        <div class="style-card-body">
+          <div class="style-card-badge men-badge">👨 Men</div>
+          <h3 class="style-card-title">Shirt</h3>
+          <p class="style-card-desc">Custom formal and casual shirts — full sleeve, half sleeve, different collar styles, office and party wear.</p>
+          <div class="style-card-features">
+            <span class="sf">Formal</span><span class="sf">Casual</span><span class="sf">Full Sleeve</span><span class="sf">Half Sleeve</span>
+          </div>
+          <div class="style-card-price">Starting ₹350 onwards</div>
+        </div>
+      </div>
+
+      <!-- Pant -->
+      <div class="style-card" data-category="men" data-style="Pant" onclick="selectStyle(this)">
+        <div class="style-card-img-wrap">
+          <img src="images/pant.png" alt="Pant / Trouser" loading="lazy" />
+          <div class="style-card-overlay">
+            <button class="btn-select-style">✂️ Select This Style</button>
+          </div>
+        </div>
+        <div class="style-card-body">
+          <div class="style-card-badge men-badge">👨 Men</div>
+          <h3 class="style-card-title">Pant / Trouser</h3>
+          <p class="style-card-desc">Tailored trousers and pants — slim fit, straight cut, formal office pants, or casual everyday wear.</p>
+          <div class="style-card-features">
+            <span class="sf">Slim Fit</span><span class="sf">Straight Cut</span><span class="sf">Formal</span><span class="sf">Casual</span>
+          </div>
+          <div class="style-card-price">Starting ₹300 onwards</div>
+        </div>
+      </div>
+
+      <!-- Other / Custom -->
+      <div class="style-card" data-category="all men women wedding" data-style="Other / Custom Design" onclick="selectStyle(this)">
+        <div class="style-card-img-wrap style-card-img-other">
+          <div class="other-style-visual">
+            <div class="other-icons">
+              <span>👘</span><span>🥻</span><span>🧥</span><span>👔</span>
+            </div>
+            <div class="other-title-big">Custom</div>
+          </div>
+          <div class="style-card-overlay">
+            <button class="btn-select-style">✂️ Select This Style</button>
+          </div>
+        </div>
+        <div class="style-card-body">
+          <div class="style-card-badge custom-badge">✨ Custom</div>
+          <h3 class="style-card-title">Other / Custom Design</h3>
+          <p class="style-card-desc">Have your own design? Bring a reference image or describe your idea — we'll stitch it exactly as you want.</p>
+          <div class="style-card-features">
+            <span class="sf">Kurta</span><span class="sf">Indo-Western</span><span class="sf">Any Design</span><span class="sf">Your Choice</span>
+          </div>
+          <div class="style-card-price">Price on consultation</div>
+        </div>
+      </div>
+
+    </div><!-- /style-cards-grid -->
+  </div>
+
+</div><!-- /page-styles -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 3 — ORDER FORM
+════════════════════════════════════════════════════════ -->
+<div id="page-order" class="page">
+
+  <div class="page-hero-mini">
+    <div class="page-hero-mini-inner">
+      <button class="back-btn" onclick="goTo('styles')">← Back to Styles</button>
+      <div>
+        <h1 class="page-hero-title">Place Your Order</h1>
+        <p class="page-hero-sub">Fill in your details and we'll get stitching</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="order-page-body">
+    <!-- Selected style banner -->
+    <div class="selected-style-banner" id="selectedStyleBanner">
+      <span class="selected-style-icon">✂️</span>
+      <div>
+        <div class="selected-style-label">Selected Style</div>
+        <div class="selected-style-name" id="selectedStyleName">Blouse</div>
+      </div>
+      <button class="change-style-btn" onclick="goTo('styles')">Change</button>
+    </div>
+
+    <!-- Order Form -->
+    <form class="order-form" id="customerOrderForm" novalidate onsubmit="handleCustomerOrder(event)">
+
+      <div class="form-section">
+        <h2 class="form-section-title">👤 Your Information</h2>
+        <div class="field-group">
+          <label class="field-label" for="cName">Full Name <span class="req">*</span></label>
+          <input type="text" id="cName" class="field-input" placeholder="Enter your full name" required autocomplete="name"/>
+          <span class="field-err" id="errCName"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="cPhone">Phone Number <span class="req">*</span></label>
+          <input type="tel" id="cPhone" class="field-input" placeholder="10-digit mobile number" maxlength="15" required oninput="this.value=this.value.replace(/[^0-9+\-\s]/g,'')"/>
+          <span class="field-err" id="errCPhone"></span>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2 class="form-section-title">📏 Your Measurements</h2>
+        <p class="form-section-hint" id="measurementHint">Please provide your measurements in inches for the best fit.</p>
+        <div class="measurements-helper" id="measurementsHelper">
+          <!-- Dynamically populated based on selected style -->
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="cMeasurements">Measurements</label>
+          <textarea id="cMeasurements" class="field-input field-textarea" rows="5" placeholder="e.g. Bust: 36, Waist: 30, Hip: 38, Length: 42…"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="cNotes">Special Instructions (optional)</label>
+          <textarea id="cNotes" class="field-input field-textarea" rows="3" placeholder="e.g. Prefer loose fit, add a pocket, reference image details…"></textarea>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2 class="form-section-title">📅 Delivery Details</h2>
+        <div class="form-row">
+          <div class="field-group">
+            <label class="field-label" for="cDelivery">Delivery Date</label>
+            <input type="date" id="cDelivery" class="field-input"/>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="cBudget">Budget (₹)</label>
+            <input type="number" id="cBudget" class="field-input" placeholder="Your budget" min="0"/>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-place-order">
+        <span>🎉 Place My Order</span>
+      </button>
+    </form>
+  </div>
+
+</div><!-- /page-order -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 4 — CONFIRMATION
+════════════════════════════════════════════════════════ -->
+<div id="page-confirm" class="page">
+  <div class="confirm-page">
+    <div class="confirm-animation">
+      <div class="confirm-circle">
+        <span class="confirm-check">✓</span>
+      </div>
+    </div>
+    <h1 class="confirm-title">Order Placed! 🎉</h1>
+    <p class="confirm-sub">Your order has been received. Our tailor will contact you shortly.</p>
+
+    <div class="confirm-card" id="confirmCard">
+      <!-- Injected by JS -->
+    </div>
+
+    <div class="confirm-actions">
+      <button class="btn-primary" onclick="goTo('home')">🏠 Go Back Home</button>
+      <button class="btn-outline" onclick="goTo('styles')">👗 Order Another</button>
+    </div>
+
+    <div class="confirm-note">
+      📞 We'll call you on your phone number to confirm measurements and discuss details.
+    </div>
+  </div>
+</div><!-- /page-confirm -->
+
+<!-- Toast -->
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

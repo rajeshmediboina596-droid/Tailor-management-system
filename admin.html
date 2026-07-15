@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tailor Shop Order Manager – easily track customer orders, stitching progress and delivery dates." />
+  <title>✂️ Tailor Shop Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- ===== SHOP SETUP SCREEN (First-Run Onboarding) ===== -->
+  <div id="setupScreen" class="setup-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+    <div class="setup-box">
+      <div class="setup-icon">✂️</div>
+      <h2 id="setupTitle" class="setup-title">Welcome!</h2>
+      <p class="setup-subtitle">Let's set up your tailor shop. You can change this anytime.</p>
+
+      <form id="setupForm" novalidate onsubmit="handleSetupSubmit(event)">
+        <div class="field-group">
+          <label class="field-label" for="setupShopName">🏪 Shop Name <span class="required">*</span></label>
+          <input type="text" id="setupShopName" class="field-input" placeholder="e.g. Lakshmi Tailors" required autocomplete="off" />
+          <span class="field-error" id="errSetupShop"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="setupOwnerName">👤 Owner Name</label>
+          <input type="text" id="setupOwnerName" class="field-input" placeholder="e.g. Priya Devi" autocomplete="off" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="setupPhone">📞 Shop Phone</label>
+          <input type="tel" id="setupPhone" class="field-input" placeholder="e.g. 98765 43210" oninput="this.value=this.value.replace(/[^0-9+\-\s]/g,'')" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="setupAddress">📍 Address (optional)</label>
+          <textarea id="setupAddress" class="field-input field-textarea" rows="2" placeholder="Shop address…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-large" style="margin-top:8px">🚀 Start Managing Orders</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo" onclick="openSetup()" style="cursor:pointer" title="Tap to edit shop info">
+        <span class="logo-icon">✂️</span>
+        <div>
+          <h1 id="headerShopName">Tailor Shop</h1>
+          <p class="tagline" id="headerOwnerName">Order Manager</p>
+        </div>
+      </div>
+      <div class="header-stats">
+        <a href="index.html" class="back-to-shop-link" title="Go to Customer App">🛍️ Customer App</a>
+        <div class="stat-chip" id="stat-total">
+          <span class="stat-num" id="totalCount">0</span>
+          <span class="stat-lbl">Total</span>
+        </div>
+        <div class="stat-chip pending" id="stat-pending">
+          <span class="stat-num" id="pendingCount">0</span>
+          <span class="stat-lbl">Pending</span>
+        </div>
+        <div class="stat-chip overdue" id="stat-overdue">
+          <span class="stat-num" id="overdueCount">0</span>
+          <span class="stat-lbl">Overdue</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== TAB NAV ===== -->
+  <nav class="tab-nav" role="tablist">
+    <button class="tab-btn active" id="tab-orders" role="tab" aria-selected="true" onclick="switchTab('orders')">
+      <span class="tab-icon">📋</span> Orders
+    </button>
+    <button class="tab-btn" id="tab-add" role="tab" aria-selected="false" onclick="switchTab('add')">
+      <span class="tab-icon">➕</span> Add Order
+    </button>
+  </nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+
+    <!-- ============ ORDERS TAB ============ -->
+    <section id="section-orders" class="tab-section" role="tabpanel">
+
+      <!-- Search & Filter -->
+      <div class="search-filter-bar">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search by name or phone…"
+            oninput="renderOrders()"
+            aria-label="Search orders"
+          />
+          <button class="clear-search-btn" id="clearSearchBtn" onclick="clearSearch()" aria-label="Clear search">✕</button>
+        </div>
+        <select id="filterStatus" class="filter-select" onchange="renderOrders()" aria-label="Filter by status">
+          <option value="">All Status</option>
+          <option value="Pending">🟡 Pending</option>
+          <option value="Stitching">🔵 Stitching</option>
+          <option value="Completed">🟢 Completed</option>
+          <option value="Delivered">⚫ Delivered</option>
+        </select>
+      </div>
+
+      <!-- Legend -->
+      <div class="legend-bar">
+        <span class="legend-item overdue-legend">🔴 Overdue</span>
+        <span class="legend-item today-legend">🟡 Due Today</span>
+      </div>
+
+      <!-- Orders container -->
+      <div id="ordersContainer" class="orders-container">
+        <!-- Cards injected by JS -->
+      </div>
+
+      <!-- Empty state -->
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">🧵</div>
+        <h2>No Orders Yet</h2>
+        <p>Tap <strong>Add Order</strong> to add your first customer order.</p>
+        <button class="btn btn-primary" onclick="switchTab('add')">➕ Add First Order</button>
+      </div>
+
+    </section>
+
+    <!-- ============ ADD / EDIT ORDER TAB ============ -->
+    <section id="section-add" class="tab-section hidden" role="tabpanel">
+      <div class="form-card">
+        <h2 id="formTitle" class="form-title">New Order</h2>
+
+        <form id="orderForm" novalidate onsubmit="handleFormSubmit(event)">
+          <input type="hidden" id="editOrderId" value="" />
+
+          <!-- Customer Name -->
+          <div class="field-group">
+            <label class="field-label" for="custName">👤 Customer Name <span class="required">*</span></label>
+            <input
+              type="text"
+              id="custName"
+              class="field-input"
+              placeholder="Enter customer name"
+              required
+              autocomplete="off"
+            />
+            <span class="field-error" id="errName"></span>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="field-group">
+            <label class="field-label" for="custPhone">📞 Phone Number <span class="required">*</span></label>
+            <input
+              type="tel"
+              id="custPhone"
+              class="field-input"
+              placeholder="Enter 10-digit phone number"
+              maxlength="15"
+              required
+              oninput="this.value=this.value.replace(/[^0-9+\-\s]/g,'')"
+            />
+            <span class="field-error" id="errPhone"></span>
+          </div>
+
+          <!-- Dress Type -->
+          <div class="field-group">
+            <label class="field-label" for="dressType">👗 Dress Type</label>
+            <select id="dressType" class="field-input field-select">
+              <option value="Blouse">Blouse</option>
+              <option value="Shirt">Shirt</option>
+              <option value="Pant">Pant</option>
+              <option value="Chudi">Chudi</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <!-- Measurements -->
+          <div class="field-group">
+            <label class="field-label" for="measurements">📏 Measurements</label>
+            <textarea
+              id="measurements"
+              class="field-input field-textarea"
+              placeholder="e.g. Bust: 36, Waist: 30, Length: 40…"
+              rows="4"
+            ></textarea>
+          </div>
+
+          <!-- Delivery Date -->
+          <div class="field-group">
+            <label class="field-label" for="deliveryDate">📅 Delivery Date</label>
+            <input
+              type="date"
+              id="deliveryDate"
+              class="field-input"
+            />
+          </div>
+
+          <!-- Price -->
+          <div class="field-group">
+            <label class="field-label" for="price">💰 Price (₹)</label>
+            <input
+              type="number"
+              id="price"
+              class="field-input"
+              placeholder="Enter price in rupees"
+              min="0"
+              step="1"
+            />
+          </div>
+
+          <!-- Buttons -->
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-large" id="saveBtn">💾 Save Order</button>
+            <button type="button" class="btn btn-ghost" id="cancelEditBtn" onclick="cancelEdit()" style="display:none;">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========== DELETE CONFIRM MODAL =========== -->
+  <div id="deleteModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-box">
+      <div class="modal-icon">🗑️</div>
+      <h3 id="deleteModalTitle">Delete Order?</h3>
+      <p id="deleteModalMsg">Are you sure you want to delete this order? This cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="confirmDeleteBtn" onclick="confirmDelete()">Yes, Delete</button>
+        <button class="btn btn-ghost" onclick="closeDeleteModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========== PRINT SLIP MODAL =========== -->
+  <div id="printModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="printModalTitle">
+    <div class="modal-box modal-print-box">
+      <div id="printSlipContent">
+        <!-- Injected by JS -->
+      </div>
+      <div class="modal-actions no-print">
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Print</button>
+        <button class="btn btn-ghost" onclick="closePrintModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========== TOAST =========== -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
